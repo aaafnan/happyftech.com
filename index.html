@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy F Tech LLC — Technology &amp; Commerce · Melissa, Texas</title>
+<meta name="description" content="Happy F Tech LLC is a Texas technology and commerce company. App development from concept to delivery, IT and business solutions, digital media and outreach, and e-commerce with sourcing across the U.S. and South Asia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#071512;
+    --bg2:#0B1F1A;
+    --ink:#E9F2EC;
+    --dim:#8FA89D;
+    --pine:#2FBF8F;
+    --pine-soft:rgba(47,191,143,.14);
+    --gold:#E3B341;
+    --line:rgba(143,168,157,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Archivo",system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .mono{font-family:"JetBrains Mono",monospace}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+  /* glow backdrop */
+  .glow{position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(900px 600px at 80% -10%, rgba(47,191,143,.13), transparent 60%),
+    radial-gradient(700px 500px at -10% 40%, rgba(227,179,65,.07), transparent 60%),
+    linear-gradient(180deg,var(--bg) 0%, var(--bg2) 100%);}
+  #net{position:fixed;inset:0;z-index:-1;opacity:.55}
+
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,21,18,.72);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .mark{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.02rem;color:var(--ink);text-decoration:none}
+  .mark .gem{width:13px;height:13px;border-radius:3px;background:linear-gradient(135deg,var(--pine),var(--gold));transform:rotate(45deg);box-shadow:0 0 14px rgba(47,191,143,.8)}
+  nav a{margin-left:26px;font-size:.93rem;color:var(--dim);text-decoration:none;transition:color .2s}
+  nav a:hover{color:var(--ink)}
+
+  /* HERO */
+  .hero{min-height:88vh;display:flex;align-items:center;padding:70px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:60px;align-items:center}
+  h1{
+    font-size:clamp(2.6rem,5.6vw,4.6rem);
+    font-weight:800;font-stretch:114%;
+    line-height:1.03;letter-spacing:-.02em;
+  }
+  h1 .grad{background:linear-gradient(92deg,var(--pine) 10%,var(--gold) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin-top:24px;max-width:52ch;font-size:1.13rem;color:var(--dim)}
+  .cta-row{margin-top:34px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-block;padding:15px 30px;border-radius:10px;font-weight:700;text-decoration:none;color:#07211A;
+    background:linear-gradient(92deg,var(--pine),#4ADBA8);
+    box-shadow:0 8px 30px rgba(47,191,143,.35);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(47,191,143,.5)}
+  .ghost{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+  .ghost:hover{border-color:var(--pine);color:var(--pine)}
+
+  /* terminal */
+  .term{
+    background:rgba(5,14,12,.85);
+    border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(47,191,143,.06), 0 0 60px rgba(47,191,143,.07);
+  }
+  .term-top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .term-top i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .term-top i:nth-child(1){background:#F25F58}.term-top i:nth-child(2){background:#FBBE3C}.term-top i:nth-child(3){background:#58C142}
+  .term-top span{margin-left:10px;font-size:.78rem;color:var(--dim)}
+  .term-body{padding:20px 20px 24px;font-size:.88rem;line-height:2.05}
+  .trow{display:flex;gap:12px;opacity:0;transform:translateY(4px);transition:opacity .4s ease, transform .4s ease}
+  .trow.on{opacity:1;transform:none}
+  .trow .ok{color:var(--pine);font-weight:600}
+  .trow .lbl{color:var(--ink)}
+  .trow .val{color:var(--dim);margin-left:auto}
+  .trow.sum{border-top:1px dashed var(--line);margin-top:10px;padding-top:12px}
+  .trow.sum .lbl{color:var(--gold);font-weight:600}
+  .cursor{display:inline-block;width:9px;height:17px;background:var(--pine);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* sections */
+  section{padding:95px 0}
+  .kicker{font-size:.85rem;color:var(--gold);letter-spacing:.06em;font-weight:600}
+  h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;font-stretch:112%;letter-spacing:-.015em;margin-top:10px}
+  .sub{color:var(--dim);margin-top:14px;max-width:60ch}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
+  .rv.on{opacity:1;transform:none}
+
+  /* services */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:46px}
+  .card{
+    position:relative;border:1px solid var(--line);border-radius:16px;padding:30px 26px 28px;
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-6px);border-color:rgba(47,191,143,.5);box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 40px rgba(47,191,143,.12)}
+  .card .num{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--pine)}
+  .card h3{margin-top:14px;font-size:1.25rem;font-weight:700}
+  .card p{margin-top:12px;color:var(--dim);font-size:.98rem}
+  .card .tag{display:inline-block;margin-top:18px;font-size:.78rem;color:var(--gold)}
+
+  /* facts band */
+  .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(47,191,143,.045)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:40px}
+  .stat .big{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800;font-stretch:110%;color:var(--ink)}
+  .stat .big em{font-style:normal;color:var(--pine)}
+  .stat .cap{color:var(--dim);font-size:.95rem;margin-top:6px}
+  .band .note{margin-top:40px;color:var(--dim);font-size:.95rem;max-width:64ch}
+
+  /* contact */
+  .contact{text-align:left}
+  .mail{
+    display:inline-block;margin-top:28px;
+    font-size:clamp(1.5rem,4.4vw,2.6rem);font-weight:800;font-stretch:110%;
+    color:var(--ink);text-decoration:none;border-bottom:3px solid var(--pine);
+    transition:color .2s, border-color .2s;
+  }
+  .mail:hover{color:var(--pine)}
+  .loc{margin-top:20px;color:var(--dim)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;font-size:.88rem;color:var(--dim)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .cards{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .hero{min-height:auto;padding-top:56px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv,.trow{opacity:1 !important;transform:none !important;transition:none}
+    .cursor{animation:none}
+    #net{display:none}
+    .btn,.card{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top"><span class="gem" aria-hidden="true"></span>Happy F Tech LLC</a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#company">Company</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Your idea, built &amp; delivered — <span class="grad">from Texas.</span></h1>
+        <p class="lead">Happy F Tech LLC is an independent technology and commerce company in Melissa, Texas. We take ideas from concept to delivery — apps, IT solutions, digital media that reaches your customers, and online commerce.</p>
+        <div class="cta-row">
+          <a class="btn" href="mailto:info@happyftech.com">Work with us</a>
+          <a class="ghost" href="#services">See what we do</a>
+        </div>
+      </div>
+
+      <div class="term" role="img" aria-label="Terminal animation showing company systems online: business solutions delivering, automation pipelines running, e-commerce live, sourcing network across the U.S. and South Asia.">
+        <div class="term-top"><i></i><i></i><i></i><span class="mono">happyftech — systems.check</span></div>
+        <div class="term-body mono" id="termBody">
+          <div class="trow"><span class="ok">✓</span><span class="lbl">app_development</span><span class="val">concept → delivery</span></div>
+          <div class="trow"><span class="ok">✓</span><span class="lbl">it_solutions</span><span class="val">running</span></div>
+          <div class="trow"><span class="ok">✓</span><span class="lbl">media_production</span><span class="val">rendering</span></div>
+          <div class="trow"><span class="ok">✓</span><span class="lbl">ecommerce</span><span class="val">live</span></div>
+          <div class="trow"><span class="ok">✓</span><span class="lbl">sourcing_network</span><span class="val">US + South Asia</span></div>
+          <div class="trow sum"><span class="ok">»</span><span class="lbl">all systems operational</span><span class="val">5 of 5 <span class="cursor"></span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="rv">
+        <div class="kicker mono">SERVICES</div>
+        <h2>Four lines of work. One standard.</h2>
+        <p class="sub">Everything we ship has to hold up in production — ours and yours.</p>
+      </div>
+      <div class="cards">
+        <div class="card rv">
+          <div class="num">/01</div>
+          <h3>App &amp; Software Development</h3>
+          <p>Your idea, taken from concept to delivery — web and mobile apps designed, developed, tested and shipped, ready to reach your customers.</p>
+          <span class="tag">Concept → delivery</span>
+        </div>
+        <div class="card rv">
+          <div class="num">/02</div>
+          <h3>IT &amp; Business Solutions</h3>
+          <p>Quality engineering, test automation and AI workflow automation, with hands-on experience across enterprise platforms including ServiceNow — plus the everyday IT needs that keep a business running.</p>
+          <span class="tag">Enterprise-grade, business-sized</span>
+        </div>
+        <div class="card rv">
+          <div class="num">/03</div>
+          <h3>Digital Media &amp; Outreach</h3>
+          <p>Video production, graphics and social media management that put your business in front of customers — content made to grow your audience and improve your outreach.</p>
+          <span class="tag">Video · graphics · social</span>
+        </div>
+        <div class="card rv">
+          <div class="num">/04</div>
+          <h3>E-commerce &amp; Products</h3>
+          <p>We design, source and sell products through online marketplaces, with supplier relationships in the U.S. and South Asia for general goods.</p>
+          <span class="tag">Online retail &amp; sourcing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="company">
+    <div class="wrap">
+      <div class="rv">
+        <div class="kicker mono">THE COMPANY</div>
+        <h2>Small company. Big standards.</h2>
+      </div>
+      <div class="stats rv">
+        <div class="stat"><div class="big"><em>TX</em></div><div class="cap">Based in Texas, USA</div></div>
+        <div class="stat"><div class="big"><em>4</em></div><div class="cap">Lines of work</div></div>
+        <div class="stat"><div class="big"><em>2</em></div><div class="cap">Continents of sourcing</div></div>
+        <div class="stat"><div class="big"><em>24h</em></div><div class="cap">We reply within a business day</div></div>
+      </div>
+      <p class="note rv">Happy F Tech LLC is an independent company based in Melissa, Texas — big enough to deliver, small enough to care about every project.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap rv">
+      <div class="kicker mono">CONTACT</div>
+      <h2>Tell us what you're building.</h2>
+      <p class="sub">Whatever you need tested, automated or sourced — we reply to every serious inquiry.</p>
+      <a class="mail" href="mailto:info@happyftech.com">info@happyftech.com</a>
+      <p class="loc">Happy F Tech LLC · Melissa, Texas, USA</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Happy F Tech LLC. All rights reserved.</span>
+    <span class="mono">Melissa, TX · info@happyftech.com</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* terminal check animation */
+  var rows = document.querySelectorAll('.trow');
+  if(reduce){ rows.forEach(function(r){r.classList.add('on');}); }
+  else{
+    rows.forEach(function(r,i){ setTimeout(function(){ r.classList.add('on'); }, 600 + i*520); });
+  }
+
+  /* scroll reveals */
+  var rv = document.querySelectorAll('.rv');
+  if(reduce || !('IntersectionObserver' in window)){ rv.forEach(function(e){e.classList.add('on');}); }
+  else{
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+    },{threshold:.18});
+    rv.forEach(function(e){ io.observe(e); });
+  }
+
+  /* particle network */
+  var c = document.getElementById('net');
+  if(!reduce && c && c.getContext){
+    var ctx = c.getContext('2d'), w, h, pts = [], N;
+    function size(){
+      w = c.width = innerWidth * devicePixelRatio;
+      h = c.height = innerHeight * devicePixelRatio;
+      c.style.width = innerWidth+'px'; c.style.height = innerHeight+'px';
+      N = Math.min(70, Math.floor(innerWidth/18));
+      pts = [];
+      for(var i=0;i<N;i++){
+        pts.push({x:Math.random()*w, y:Math.random()*h,
+                  vx:(Math.random()-.5)*.22*devicePixelRatio,
+                  vy:(Math.random()-.5)*.22*devicePixelRatio});
+      }
+    }
+    size(); addEventListener('resize', size);
+    var LINK = 150*devicePixelRatio;
+    (function tick(){
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<N;i++){
+        var p = pts[i];
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.x<0||p.x>w)p.vx*=-1;
+        if(p.y<0||p.y>h)p.vy*=-1;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,1.4*devicePixelRatio,0,7);
+        ctx.fillStyle='rgba(47,191,143,.55)';
+        ctx.fill();
+        for(var j=i+1;j<N;j++){
+          var q=pts[j], dx=p.x-q.x, dy=p.y-q.y, d=Math.sqrt(dx*dx+dy*dy);
+          if(d<LINK){
+            ctx.beginPath();
+            ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
+            ctx.strokeStyle='rgba(47,191,143,'+(0.12*(1-d/LINK))+')';
+            ctx.lineWidth=1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
