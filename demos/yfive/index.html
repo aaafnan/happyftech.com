@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Y Five Automotive — Auto Repair in Anna, TX · Pickup &amp; Delivery</title>
+<meta name="description" content="Y Five Automotive — honest, owner-operated auto repair in Anna, TX. Brakes, A/C, diagnostics, suspension. Vehicle pickup &amp; delivery available. ★5.0 on Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coal:#15181B;
+    --steel:#1F242A;
+    --line:#333B44;
+    --white:#F4F5F3;
+    --dim:#9AA6AE;
+    --amber:#F5A83B;
+    --amber-deep:#D9882A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Barlow",system-ui,sans-serif;background:var(--coal);color:var(--white);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  .disp{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+  a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+  /* top strip */
+  .strip{background:var(--amber);color:#1A1205;font-weight:600;font-size:.92rem;text-align:center;padding:8px 14px}
+  .strip a{color:inherit;font-weight:700;text-decoration:none;border-bottom:2px solid rgba(0,0,0,.35)}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(21,24,27,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white)}
+  .logo .mark{font-family:"Barlow Condensed";font-weight:800;font-size:1.5rem;background:var(--amber);color:#1A1205;padding:2px 10px;border-radius:4px}
+  .logo .name{font-family:"Barlow Condensed";font-weight:700;font-size:1.35rem;text-transform:uppercase;letter-spacing:.04em}
+  .call-top{font-weight:600;color:var(--white);text-decoration:none;border:1px solid var(--line);padding:9px 18px;border-radius:6px}
+  .call-top:hover{border-color:var(--amber);color:var(--amber)}
+
+  /* hero */
+  .hero{padding:84px 0 64px;background:
+    radial-gradient(700px 420px at 85% 0%, rgba(245,168,59,.12), transparent 60%),
+    repeating-linear-gradient(-45deg, transparent 0 34px, rgba(255,255,255,.012) 34px 36px)}
+  .rate{display:inline-flex;align-items:center;gap:10px;background:var(--steel);border:1px solid var(--line);border-radius:30px;padding:8px 18px;font-size:.95rem}
+  .rate .stars{color:var(--amber);letter-spacing:2px}
+  .hero h1{font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;font-size:clamp(2.6rem,7vw,4.6rem);line-height:.98;margin-top:26px;letter-spacing:.01em}
+  .hero h1 span{color:var(--amber)}
+  .hero p.lead{margin-top:20px;max-width:54ch;color:var(--dim);font-size:1.12rem}
+  .cta-row{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap}
+  .btn{font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:1.15rem;text-decoration:none;padding:15px 32px;border-radius:7px}
+  .btn.main{background:var(--amber);color:#1A1205}
+  .btn.main:hover{background:var(--amber-deep)}
+  .btn.ghost{color:var(--white);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--amber);color:var(--amber)}
+  .perks{margin-top:44px;display:flex;gap:28px;flex-wrap:wrap;color:var(--dim);font-size:.98rem}
+  .perks b{color:var(--white);font-weight:600}
+  .perks span::before{content:"✓ ";color:var(--amber);font-weight:700}
+
+  section{padding:78px 0}
+  h2{font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:.02em}
+  h2 em{font-style:normal;color:var(--amber)}
+  .sub{color:var(--dim);margin-top:10px;max-width:60ch}
+
+  /* services */
+  .services{background:var(--steel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .svc{background:var(--coal);border:1px solid var(--line);border-radius:10px;padding:26px 22px;border-top:3px solid var(--amber)}
+  .svc h3{font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;font-size:1.25rem;letter-spacing:.03em}
+  .svc p{color:var(--dim);font-size:.95rem;margin-top:8px}
+
+  /* pickup banner */
+  .pickup{padding:0}
+  .pickup .inner{margin:78px auto;max-width:1040px;background:linear-gradient(100deg,var(--amber),#FFC46B);border-radius:14px;color:#1A1205;padding:44px 40px;display:flex;gap:30px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .pickup h2{color:#1A1205}
+  .pickup p{max-width:48ch;font-weight:500;margin-top:8px}
+  .pickup .btn{background:#1A1205;color:var(--amber);white-space:nowrap}
+
+  /* reviews */
+  .reviews .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .rev{background:var(--steel);border:1px solid var(--line);border-radius:10px;padding:26px 24px}
+  .rev .stars{color:var(--amber);letter-spacing:3px;font-size:1.05rem}
+  .rev p{margin-top:14px;font-size:1rem}
+  .rev .who{margin-top:16px;color:var(--dim);font-size:.88rem}
+
+  /* visit */
+  .visit{background:var(--steel);border-top:1px solid var(--line)}
+  .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;margin-top:38px}
+  .info dt{color:var(--dim);font-size:.88rem;text-transform:uppercase;letter-spacing:.08em;margin-top:22px}
+  .info dd{font-size:1.15rem;font-weight:500;margin-top:4px}
+  .info dd a{color:var(--amber);text-decoration:none}
+  .hours{background:var(--coal);border:1px solid var(--line);border-radius:10px;padding:28px}
+  .hours h3{font-family:"Barlow Condensed";text-transform:uppercase;font-weight:700;font-size:1.2rem;margin-bottom:14px}
+  .hours table{width:100%;border-collapse:collapse;font-size:.98rem}
+  .hours td{padding:7px 0;border-bottom:1px solid var(--line);color:var(--dim)}
+  .hours td:last-child{text-align:right;color:var(--white)}
+  .hours tr:last-child td{border-bottom:none}
+
+  .bigcall{text-align:center;padding:90px 0}
+  .bigcall h2{font-size:clamp(2rem,5vw,3.2rem)}
+  .bigcall .phone{display:inline-block;margin-top:24px;font-family:"Barlow Condensed";font-weight:800;font-size:clamp(2rem,6vw,3.4rem);color:var(--amber);text-decoration:none;letter-spacing:.02em}
+  .bigcall p{color:var(--dim);margin-top:12px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;font-size:.88rem;color:var(--dim)}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer a{color:var(--dim)}
+
+  @media (max-width:820px){
+    .grid,.reviews .grid3{grid-template-columns:1fr}
+    .cols{grid-template-columns:1fr}
+    .pickup .inner{margin:40px 22px;padding:34px 26px}
+    .hero{padding:60px 0 50px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="strip">We pick up your car and bring it back fixed — <a href="tel:+12144206720">call (214) 420-6720</a></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><span class="mark">Y5</span><span class="name">Y Five Automotive</span></a>
+    <a class="call-top" href="tel:+12144206720">(214) 420-6720</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="rate"><span class="stars">★★★★★</span> 5.0 rating on Google</span>
+      <h1>Honest auto repair<br>in <span>Anna, Texas</span></h1>
+      <p class="lead">Owner-operated, straight answers, fair prices — and if you can't make it to the shop, we'll pick your vehicle up and bring it back fixed.</p>
+      <div class="cta-row">
+        <a class="btn main" href="tel:+12144206720">Call the shop</a>
+        <a class="btn ghost" href="#services">Our services</a>
+      </div>
+      <div class="perks">
+        <span><b>Pickup &amp; delivery</b> available</span>
+        <span><b>Clear quotes</b> before any work</span>
+        <span><b>Clean shop</b>, local owner</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2>What we <em>fix</em></h2>
+      <p class="sub">From brakes to A/C — diagnosed honestly, repaired right, explained in plain English.</p>
+      <div class="grid">
+        <div class="svc"><h3>Brakes</h3><p>Pads, rotors, grinding and squealing — stopping power you can trust.</p></div>
+        <div class="svc"><h3>A/C &amp; Heating</h3><p>Texas summers are no joke. We get your cold air back fast.</p></div>
+        <div class="svc"><h3>Engine Diagnostics</h3><p>Check engine light on? We find the real cause, not a guess.</p></div>
+        <div class="svc"><h3>Steering &amp; Suspension</h3><p>Shocks, struts and steering — a smooth, safe ride again.</p></div>
+        <div class="svc"><h3>Cooling System</h3><p>Radiators, hoses and leaks fixed before they leave you stranded.</p></div>
+        <div class="svc"><h3>General Repair</h3><p>Scheduled maintenance and the odd jobs other shops turn away.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pickup">
+    <div class="inner">
+      <div>
+        <h2 class="disp">Can't get to the shop?</h2>
+        <p>We'll pick up your vehicle, diagnose it, send you a quote, and return it to your driveway when the work is done.</p>
+      </div>
+      <a class="btn" href="tel:+12144206720">Arrange a pickup</a>
+    </div>
+  </div>
+
+  <section class="reviews">
+    <div class="wrap">
+      <h2>What neighbors <em>say</em></h2>
+      <p class="sub">Every review we have is five stars. Here are a few.</p>
+      <div class="grid3">
+        <div class="rev"><div class="stars">★★★★★</div><p>"Honest and fair. He got my air conditioning and radiator in one afternoon!"</p><div class="who">Google review</div></div>
+        <div class="rev"><div class="stars">★★★★★</div><p>"Picked up her car from my house, diagnosed the issue, and provided me with a quote."</p><div class="who">Google review</div></div>
+        <div class="rev"><div class="stars">★★★★★</div><p>"Quick, very easy to work with and their shop is very clean."</p><div class="who">Google review</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <h2>Come <em>see us</em></h2>
+      <div class="cols">
+        <dl class="info">
+          <dt>Address</dt>
+          <dd>5150 Private Road 5990 Ste A, Anna, TX 75409</dd>
+          <dt>Phone</dt>
+          <dd><a href="tel:+12144206720">(214) 420-6720</a></dd>
+          <dt>Directions</dt>
+          <dd><a href="https://www.google.com/maps/search/?api=1&query=Y+Five+Automotive+Anna+TX" target="_blank" rel="noopener">Open in Google Maps →</a></dd>
+        </dl>
+        <div class="hours">
+          <h3>Hours</h3>
+          <table>
+            <tr><td>Monday – Friday</td><td>8:00 AM – 5:00 PM</td></tr>
+            <tr><td>Saturday</td><td>Closed</td></tr>
+            <tr><td>Sunday</td><td>Closed</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bigcall">
+    <div class="wrap">
+      <h2 class="disp">Something wrong with your car?</h2>
+      <a class="phone" href="tel:+12144206720">(214) 420-6720</a>
+      <p>Call or text — we'll tell you straight what it needs.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Y Five Automotive · Anna, Texas</span>
+    <span>Website demo by <a href="https://happyftech.com">Happy F Tech LLC</a>, Melissa TX</span>
+  </div>
+</footer>
+
+</body>
+</html>
