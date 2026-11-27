@@ -10,13 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --coal:#15181B;
-    --steel:#1F242A;
-    --line:#333B44;
-    --white:#F4F5F3;
-    --dim:#9AA6AE;
-    --amber:#F5A83B;
-    --amber-deep:#D9882A;
+    --coal:#0C0E0D;
+    --steel:#171A18;
+    --line:#2E3530;
+    --white:#F2F4F1;
+    --dim:#9BA69D;
+    --amber:#7DC242;
+    --amber-deep:#63A32F;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -32,8 +32,9 @@
   header{position:sticky;top:0;z-index:10;background:rgba(21,24,27,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
   .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white)}
-  .logo .mark{font-family:"Barlow Condensed";font-weight:800;font-size:1.5rem;background:var(--amber);color:#1A1205;padding:2px 10px;border-radius:4px}
-  .logo .name{font-family:"Barlow Condensed";font-weight:700;font-size:1.35rem;text-transform:uppercase;letter-spacing:.04em}
+  .logo .mark{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-size:1.6rem;letter-spacing:.01em;background:linear-gradient(180deg,#FFFFFF 20%,#B9C2BC 55%,#E8ECE9 75%,#8E9992 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo .mark b{color:var(--amber);-webkit-text-fill-color:var(--amber);font-style:italic}
+  .logo .name{font-family:"Barlow Condensed";font-weight:700;font-size:1.05rem;text-transform:uppercase;letter-spacing:.34em;color:var(--dim)}
   .call-top{font-weight:600;color:var(--white);text-decoration:none;border:1px solid var(--line);padding:9px 18px;border-radius:6px}
   .call-top:hover{border-color:var(--amber);color:var(--amber)}
 
@@ -119,7 +120,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top"><span class="mark">Y5</span><span class="name">Y Five Automotive</span></a>
+    <a class="logo" href="#top"><span class="mark">Y FIVE<b>.</b></span><span class="name">Automotive</span></a>
     <a class="call-top" href="tel:+12144206720">(214) 420-6720</a>
   </div>
 </header>
@@ -128,16 +129,16 @@
   <section class="hero">
     <div class="wrap">
       <span class="rate"><span class="stars">★★★★★</span> 5.0 rating on Google</span>
-      <h1>Honest auto repair<br>in <span>Anna, Texas</span></h1>
-      <p class="lead">Owner-operated, straight answers, fair prices — and if you can't make it to the shop, we'll pick your vehicle up and bring it back fixed.</p>
+      <h1>The Dealer<br><span>Alternative.</span></h1>
+      <p class="lead">Japanese &amp; European auto repair in Anna, TX — led by ASE Master Tech Brandon Young with 35+ years of experience. Dealer-level work, straight answers, without the dealer price tag.</p>
       <div class="cta-row">
         <a class="btn main" href="tel:+12144206720">Call the shop</a>
         <a class="btn ghost" href="#services">Our services</a>
       </div>
       <div class="perks">
+        <span><b>ASE Master Tech</b>, 35+ years</span>
+        <span><b>Japanese &amp; European</b> specialists</span>
         <span><b>Pickup &amp; delivery</b> available</span>
-        <span><b>Clear quotes</b> before any work</span>
-        <span><b>Clean shop</b>, local owner</span>
       </div>
     </div>
   </section>
@@ -145,14 +146,14 @@
   <section class="services" id="services">
     <div class="wrap">
       <h2>What we <em>fix</em></h2>
-      <p class="sub">From brakes to A/C — diagnosed honestly, repaired right, explained in plain English.</p>
+      <p class="sub">Dealer-level service for Japanese and European vehicles — and honest repair for everything else on the road.</p>
       <div class="grid">
         <div class="svc"><h3>Brakes</h3><p>Pads, rotors, grinding and squealing — stopping power you can trust.</p></div>
         <div class="svc"><h3>A/C &amp; Heating</h3><p>Texas summers are no joke. We get your cold air back fast.</p></div>
         <div class="svc"><h3>Engine Diagnostics</h3><p>Check engine light on? We find the real cause, not a guess.</p></div>
         <div class="svc"><h3>Steering &amp; Suspension</h3><p>Shocks, struts and steering — a smooth, safe ride again.</p></div>
         <div class="svc"><h3>Cooling System</h3><p>Radiators, hoses and leaks fixed before they leave you stranded.</p></div>
-        <div class="svc"><h3>General Repair</h3><p>Scheduled maintenance and the odd jobs other shops turn away.</p></div>
+        <div class="svc"><h3>Oil, Lube &amp; Maintenance</h3><p>Factory-schedule service that keeps your warranty and your engine happy.</p></div>
       </div>
     </div>
   </section>
@@ -214,7 +215,7 @@
 
 <footer>
   <div class="wrap">
-    <span>Y Five Automotive · Anna, Texas</span>
+    <span>Y Five Automotive · The Dealer Alternative · Anna, Texas</span>
     <span>Website demo by <a href="https://happyftech.com">Happy F Tech LLC</a>, Melissa TX</span>
   </div>
 </footer>
